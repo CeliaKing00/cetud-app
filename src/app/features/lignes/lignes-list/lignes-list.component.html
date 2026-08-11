@@ -1,0 +1,20 @@
+<div class="container">
+  <h1>Lignes en service</h1>
+  <p class="subtitle">Plusieurs modes de transport CETUD — sélectionnez une ligne pour ses arrêts et horaires.</p>
+
+  @if (chargement()) {
+    <p class="etat">Chargement des lignes…</p>
+  } @else if (lignes().length === 0) {
+    <p class="etat">Aucune ligne active pour le moment.</p>
+  } @else {
+    <div class="grid">
+      @for (ligne of lignes(); track ligne.id) {
+        <a class="carte-ligne panel" [routerLink]="['/lignes', ligne.id]" [style.--accent]="ligne.couleur">
+          <span class="badge">{{ ligne.mode }}</span>
+          <span class="carte-ligne__numero">{{ ligne.numero }}</span>
+          <span class="carte-ligne__nom">{{ ligne.nom }}</span>
+        </a>
+      }
+    </div>
+  }
+</div>

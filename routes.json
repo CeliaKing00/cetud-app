@@ -1,0 +1,9 @@
+{
+  "/api/*": "/$1",
+  "users": 600,
+  "lignes": 644,
+  "arrets": 644,
+  "horaires": 644,
+  "perturbations": 644,
+  "billets": 600
+}

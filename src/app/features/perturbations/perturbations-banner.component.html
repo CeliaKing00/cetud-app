@@ -1,0 +1,15 @@
+@if (perturbations().length > 0 && !masquee()) {
+  <div class="banner" role="status">
+    <div class="banner__inner container">
+      <span class="banner__icon" aria-hidden="true">●</span>
+      <div class="banner__scroller">
+        @for (p of perturbations(); track p.id) {
+          <span class="banner__item">
+            <strong>{{ p.type }}</strong> — {{ p.message }}
+          </span>
+        }
+      </div>
+      <button class="banner__close" (click)="fermer()" aria-label="Masquer les perturbations">✕</button>
+    </div>
+  </div>
+}

@@ -1,0 +1,130 @@
+// ==========================================================================
+// CETUD — Design tokens
+// Palette pensée comme un panneau d'affichage de gare : fond nuit profond,
+// accent ocre (soleil / BRT) et vert TER pour les données "vivantes".
+// ==========================================================================
+:root {
+  --color-nuit: #101B2D;       // fond principal, navy profond
+  --color-nuit-2: #182742;     // surfaces, cartes
+  --color-nuit-3: #223354;     // bordures, séparateurs
+  --color-ocre: #E8A33D;       // accent primaire (BRT / soleil)
+  --color-teal: #1E8A6E;       // accent secondaire (TER / succès)
+  --color-corail: #D8553A;     // alertes / perturbations
+  --color-craie: #F4F1EA;      // texte clair sur fond sombre
+  --color-craie-dim: #B9C2D0;  // texte secondaire
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-nuit);
+  color: var(--color-craie);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--color-ocre); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ocre);
+  outline-offset: 2px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-nuit-3);
+}
+
+.panel {
+  background: var(--color-nuit-2);
+  border: 1px solid var(--color-nuit-3);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-panel);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--color-ocre);
+  background: var(--color-ocre);
+  color: var(--color-nuit);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.secondary {
+  background: transparent;
+  color: var(--color-craie);
+  border-color: var(--color-nuit-3);
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.field label {
+  font-size: 0.8rem;
+  color: var(--color-craie-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.field input, .field select {
+  background: var(--color-nuit);
+  border: 1px solid var(--color-nuit-3);
+  border-radius: var(--radius-s);
+  color: var(--color-craie);
+  padding: 10px 12px;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--color-ocre);
+}
+.field .error {
+  color: var(--color-corail);
+  font-size: 0.8rem;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}

@@ -1,0 +1,393 @@
+{
+  "lignes": [
+    {
+      "id": "1",
+      "numero": "BRT-1",
+      "nom": "Guédiawaye – Petersen",
+      "mode": "BRT",
+      "couleur": "#1E3A5F",
+      "actif": true
+    },
+    {
+      "id": "2",
+      "numero": "TER-A",
+      "nom": "Diamniadio – Dakar",
+      "mode": "TER",
+      "couleur": "#C0392B",
+      "actif": true
+    },
+    {
+      "id": "3",
+      "numero": "BRT-2",
+      "nom": "Parcelles – Colobane",
+      "mode": "BRT",
+      "couleur": "#27AE60",
+      "actif": true
+    },
+    {
+      "id": "4",
+      "numero": "DDD-15",
+      "nom": "Ouakam – Plateau",
+      "mode": "Bus",
+      "couleur": "#2E86AB",
+      "actif": true
+    },
+    {
+      "id": "5",
+      "numero": "CR-7",
+      "nom": "Pikine – Sandaga",
+      "mode": "Car rapide",
+      "couleur": "#F1A208",
+      "actif": true
+    },
+    {
+      "id": "6",
+      "numero": "TER-B",
+      "nom": "Rufisque – Dakar",
+      "mode": "TER",
+      "couleur": "#8E44AD",
+      "actif": false
+    }
+  ],
+  "arrets": [
+    {
+      "id": "1",
+      "nom": "Liberté 6",
+      "latitude": 14.728,
+      "longitude": -17.463,
+      "ligneId": "1"
+    },
+    {
+      "id": "2",
+      "nom": "Petersen",
+      "latitude": 14.672,
+      "longitude": -17.436,
+      "ligneId": "1"
+    },
+    {
+      "id": "3",
+      "nom": "Guédiawaye",
+      "latitude": 14.774,
+      "longitude": -17.401,
+      "ligneId": "1"
+    },
+    {
+      "id": "4",
+      "nom": "Diamniadio",
+      "latitude": 14.727,
+      "longitude": -17.183,
+      "ligneId": "2"
+    },
+    {
+      "id": "5",
+      "nom": "Dakar Gare",
+      "latitude": 14.673,
+      "longitude": -17.438,
+      "ligneId": "2"
+    },
+    {
+      "id": "6",
+      "nom": "Parcelles Assainies",
+      "latitude": 14.767,
+      "longitude": -17.437,
+      "ligneId": "3"
+    },
+    {
+      "id": "7",
+      "nom": "Colobane",
+      "latitude": 14.703,
+      "longitude": -17.447,
+      "ligneId": "3"
+    },
+    {
+      "id": "8",
+      "nom": "Ouakam",
+      "latitude": 14.723,
+      "longitude": -17.489,
+      "ligneId": "4"
+    },
+    {
+      "id": "9",
+      "nom": "Plateau",
+      "latitude": 14.669,
+      "longitude": -17.432,
+      "ligneId": "4"
+    },
+    {
+      "id": "10",
+      "nom": "Dakar Gare",
+      "latitude": 14.673,
+      "longitude": -17.438,
+      "ligneId": "4"
+    },
+    {
+      "id": "11",
+      "nom": "Pikine",
+      "latitude": 14.754,
+      "longitude": -17.39,
+      "ligneId": "5"
+    },
+    {
+      "id": "12",
+      "nom": "Petersen",
+      "latitude": 14.672,
+      "longitude": -17.436,
+      "ligneId": "5"
+    },
+    {
+      "id": "13",
+      "nom": "Sandaga",
+      "latitude": 14.671,
+      "longitude": -17.435,
+      "ligneId": "5"
+    },
+    {
+      "id": "14",
+      "nom": "Rufisque",
+      "latitude": 14.716,
+      "longitude": -17.269,
+      "ligneId": "6"
+    },
+    {
+      "id": "15",
+      "nom": "Dakar Gare",
+      "latitude": 14.673,
+      "longitude": -17.438,
+      "ligneId": "6"
+    }
+  ],
+  "horaires": [
+    {
+      "id": "1",
+      "ligneId": "1",
+      "arretId": "3",
+      "jour": "Semaine",
+      "heurePassage": "05:30",
+      "dernierDepart": "22:00",
+      "frequenceMinutes": 15
+    },
+    {
+      "id": "2",
+      "ligneId": "1",
+      "arretId": "1",
+      "jour": "Semaine",
+      "heurePassage": "06:00",
+      "dernierDepart": "22:30",
+      "frequenceMinutes": 15
+    },
+    {
+      "id": "3",
+      "ligneId": "1",
+      "arretId": "2",
+      "jour": "Semaine",
+      "heurePassage": "06:20",
+      "dernierDepart": "22:50",
+      "frequenceMinutes": 15
+    },
+    {
+      "id": "4",
+      "ligneId": "1",
+      "arretId": "3",
+      "jour": "Week-end",
+      "heurePassage": "06:30",
+      "dernierDepart": "21:00",
+      "frequenceMinutes": 25
+    },
+    {
+      "id": "5",
+      "ligneId": "2",
+      "arretId": "4",
+      "jour": "Semaine",
+      "heurePassage": "05:30",
+      "dernierDepart": "23:00",
+      "frequenceMinutes": 30
+    },
+    {
+      "id": "6",
+      "ligneId": "2",
+      "arretId": "5",
+      "jour": "Semaine",
+      "heurePassage": "06:15",
+      "dernierDepart": "23:30",
+      "frequenceMinutes": 30
+    },
+    {
+      "id": "7",
+      "ligneId": "2",
+      "arretId": "4",
+      "jour": "Week-end",
+      "heurePassage": "06:00",
+      "dernierDepart": "22:00",
+      "frequenceMinutes": 45
+    },
+    {
+      "id": "8",
+      "ligneId": "3",
+      "arretId": "6",
+      "jour": "Semaine",
+      "heurePassage": "05:45",
+      "dernierDepart": "21:30",
+      "frequenceMinutes": 18
+    },
+    {
+      "id": "9",
+      "ligneId": "3",
+      "arretId": "7",
+      "jour": "Semaine",
+      "heurePassage": "06:10",
+      "dernierDepart": "21:50",
+      "frequenceMinutes": 18
+    },
+    {
+      "id": "10",
+      "ligneId": "4",
+      "arretId": "8",
+      "jour": "Semaine",
+      "heurePassage": "06:00",
+      "dernierDepart": "21:00",
+      "frequenceMinutes": 20
+    },
+    {
+      "id": "11",
+      "ligneId": "4",
+      "arretId": "9",
+      "jour": "Semaine",
+      "heurePassage": "06:25",
+      "dernierDepart": "21:25",
+      "frequenceMinutes": 20
+    },
+    {
+      "id": "12",
+      "ligneId": "4",
+      "arretId": "10",
+      "jour": "Semaine",
+      "heurePassage": "06:40",
+      "dernierDepart": "21:40",
+      "frequenceMinutes": 20
+    },
+    {
+      "id": "13",
+      "ligneId": "5",
+      "arretId": "11",
+      "jour": "Semaine",
+      "heurePassage": "05:30",
+      "dernierDepart": "20:30",
+      "frequenceMinutes": 8
+    },
+    {
+      "id": "14",
+      "ligneId": "5",
+      "arretId": "12",
+      "jour": "Semaine",
+      "heurePassage": "05:50",
+      "dernierDepart": "20:50",
+      "frequenceMinutes": 8
+    },
+    {
+      "id": "15",
+      "ligneId": "5",
+      "arretId": "13",
+      "jour": "Semaine",
+      "heurePassage": "06:05",
+      "dernierDepart": "21:05",
+      "frequenceMinutes": 8
+    },
+    {
+      "id": "16",
+      "ligneId": "6",
+      "arretId": "14",
+      "jour": "Semaine",
+      "heurePassage": "05:30",
+      "dernierDepart": "22:00",
+      "frequenceMinutes": 30
+    },
+    {
+      "id": "17",
+      "ligneId": "6",
+      "arretId": "15",
+      "jour": "Semaine",
+      "heurePassage": "06:15",
+      "dernierDepart": "22:30",
+      "frequenceMinutes": 30
+    }
+  ],
+  "perturbations": [
+    {
+      "id": "1",
+      "ligneId": "1",
+      "type": "Travaux",
+      "message": "Déviation à Liberté 6 jusqu'au 15 février",
+      "active": true
+    },
+    {
+      "id": "2",
+      "ligneId": "2",
+      "type": "Retard",
+      "message": "Retard estimé de 10 minutes suite affluence",
+      "active": true
+    },
+    {
+      "id": "3",
+      "ligneId": "5",
+      "type": "Incident",
+      "message": "Ralentissement avenue Blaise Diagne",
+      "active": true
+    },
+    {
+      "id": "4",
+      "ligneId": "6",
+      "type": "Suspension",
+      "message": "Ligne en projet, ouverture non confirmée",
+      "active": false
+    }
+  ],
+  "billets": [
+    {
+      "ligneId": "2",
+      "arretId": "4",
+      "dateVoyage": "2026-08-10",
+      "heureVoyage": "09:30",
+      "statut": "confirme",
+      "id": 1
+    },
+    {
+      "ligneId": "2",
+      "arretId": "5",
+      "dateVoyage": "2026-08-10",
+      "heureVoyage": "09:15",
+      "statut": "confirme",
+      "id": 2
+    },
+    {
+      "ligneId": "3",
+      "arretId": "6",
+      "dateVoyage": "2026-08-10",
+      "heureVoyage": "09:57",
+      "statut": "confirme",
+      "id": 3
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@cetud.sn",
+      "password": "admin1234",
+      "nom": "Admin CETUD",
+      "role": "admin"
+    },
+    {
+      "email": "etudiant@test.com",
+      "password": "$2a$10$XoS6nB4irP5V.xUttzxD9e79HSIin682kQ9w33OIa8LumT9z75KqK",
+      "nom": "test",
+      "role": "voyageur",
+      "id": "dMmZaw4"
+    },
+    {
+      "email": "test@test.com",
+      "password": "$2a$10$i5.QDX8EtE4mxoelHrVPqekY8iv26yZdzcofu6OfxOUra.jSrOEa.",
+      "nom": "test",
+      "role": "voyageur",
+      "id": "feWwoQu"
+    }
+  ]
+}

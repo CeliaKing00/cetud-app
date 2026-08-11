@@ -1,0 +1,40 @@
+<div class="container container--etroit">
+  <h1>Créer un compte</h1>
+
+  <form class="panel formulaire" (ngSubmit)="sInscrire()">
+    <div class="field">
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" type="text" [(ngModel)]="nom" required autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" [(ngModel)]="email" required autocomplete="email" />
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" [(ngModel)]="password" required minlength="6" autocomplete="new-password" />
+    </div>
+
+    <div class="field">
+      <label for="role">Profil</label>
+      <select id="role" name="role" [(ngModel)]="role">
+        <option value="voyageur">Voyageur</option>
+        <option value="admin">Administrateur CETUD</option>
+      </select>
+    </div>
+
+    @if (erreur()) {
+      <p class="field error">{{ erreur() }}</p>
+    }
+
+    <button class="btn" type="submit" [disabled]="envoi()">
+      {{ envoi() ? 'Création…' : 'Créer mon compte' }}
+    </button>
+  </form>
+
+  <p class="lien-secondaire">
+    Déjà inscrit ? <a routerLink="/connexion">Se connecter</a>
+  </p>
+</div>

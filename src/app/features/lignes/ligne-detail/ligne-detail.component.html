@@ -1,0 +1,51 @@
+<div class="container">
+  <a class="retour" routerLink="/lignes">← Toutes les lignes</a>
+
+  @if (chargement()) {
+    <p class="etat">Chargement…</p>
+  } @else if (ligne(); as l) {
+    <header class="entete" [style.--accent]="l.couleur">
+      <span class="entete__numero">{{ l.numero }}</span>
+      <div>
+        <span class="badge">{{ l.mode }}</span>
+        <h1>{{ l.nom }}</h1>
+      </div>
+    </header>
+
+    @if (messageReservation()) {
+      <p class="message-reservation panel">{{ messageReservation() }}</p>
+    }
+
+    <h2>Arrêts et prochains passages estimés</h2>
+    <p class="note">Estimation calculée sur les 7 prochains jours à partir de la fréquence de service.</p>
+
+    <div class="liste-arrets">
+      @for (arret of arrets(); track arret.id) {
+        <div class="arret panel">
+          <div class="arret__nom">{{ arret.nom }}</div>
+          <div class="arret__passages">
+            @for (passage of prochainsPassages(arret.id); track passage.date.getTime()) {
+              <button
+                class="passage"
+                type="button"
+                [disabled]="reservationEnCours() === (arret.id + '-' + passage.date.toISOString())"
+                (click)="reserver(arret, passage)"
+              >
+                <span class="passage__date">{{ passage.date | date: 'EEE d MMM' }}</span>
+                <span class="passage__heure">{{ passage.date | date: 'HH:mm' }}</span>
+              </button>
+            } @empty {
+              <span class="etat etat--petit">Aucun passage estimé prochainement</span>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="etat">Aucun arrêt renseigné pour cette ligne.</p>
+      }
+    </div>
+
+    @if (!auth.isAuthenticated()) {
+      <p class="note">Connectez-vous pour réserver un billet sur un passage.</p>
+    }
+  }
+</div>

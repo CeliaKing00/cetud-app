@@ -1,0 +1,32 @@
+<header class="topbar">
+  <div class="topbar__inner container">
+    <a class="brand" routerLink="/lignes">
+      <span class="brand__mark">CETUD</span>
+      <span class="brand__label">Info Voyageur</span>
+    </a>
+
+    <nav class="nav">
+      <a routerLink="/lignes" routerLinkActive="active">Lignes</a>
+      <a routerLink="/carte" routerLinkActive="active">Carte</a>
+      <a routerLink="/itineraire" routerLinkActive="active">Itinéraire</a>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/billets" routerLinkActive="active">Mes billets</a>
+      }
+    </nav>
+
+    <div class="session">
+      @if (auth.isAuthenticated()) {
+        <span class="session__user">{{ auth.currentUser()?.nom }}</span>
+        <button class="btn secondary" (click)="seDeconnecter()">Déconnexion</button>
+      } @else {
+        <a class="btn secondary" routerLink="/connexion">Connexion</a>
+      }
+    </div>
+  </div>
+</header>
+
+<app-perturbations-banner />
+
+<main>
+  <router-outlet />
+</main>

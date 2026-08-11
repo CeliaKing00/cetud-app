@@ -1,0 +1,49 @@
+.subtitle { color: var(--color-craie-dim); margin-bottom: 24px; }
+.etat { color: var(--color-craie-dim); font-family: var(--font-mono); }
+
+.liste-billets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.liste-billets--sourdine { opacity: 0.55; }
+
+.billet {
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-left: 4px solid var(--accent, var(--color-nuit-3));
+}
+.billet.reporte { border-left-style: dashed; }
+
+.billet__info { display: flex; flex-direction: column; gap: 4px; }
+.billet__trajet { font-family: var(--font-display); font-weight: 500; }
+.billet__date { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-craie-dim); }
+
+.etiquette-report {
+  color: var(--color-ocre);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  margin-left: 6px;
+}
+
+.billet__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn.annuler {
+  background: transparent;
+  border-color: var(--color-corail);
+  color: var(--color-corail);
+}
+.btn.annuler:hover { background: var(--color-corail); color: var(--color-craie); }
+
+.formulaire-report {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.formulaire-report .field { margin-bottom: 0; }
+
+.titre-annules { margin-top: 36px; }

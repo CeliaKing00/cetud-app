@@ -1,0 +1,78 @@
+<div class="container">
+  <h1>Rechercher un itinéraire</h1>
+  <p class="subtitle">Choisissez un arrêt de départ et d'arrivée. Les correspondances sont calculées automatiquement.</p>
+
+  <form class="formulaire panel" (ngSubmit)="lancerRecherche()">
+    <div class="field">
+      <label for="depart">Arrêt de départ</label>
+      <select id="depart" name="depart" [(ngModel)]="depart" required>
+        <option value="" disabled>Sélectionner…</option>
+        @for (a of arrets(); track a.id) {
+          <option [value]="a.id">{{ a.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="arrivee">Arrêt d'arrivée</label>
+      <select id="arrivee" name="arrivee" [(ngModel)]="arrivee" required>
+        <option value="" disabled>Sélectionner…</option>
+        @for (a of arrets(); track a.id) {
+          <option [value]="a.id">{{ a.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn" type="submit" [disabled]="recherche()">
+      {{ recherche() ? 'Recherche…' : 'Rechercher' }}
+    </button>
+  </form>
+
+  @if (resultat() !== undefined) {
+    <div class="resultat">
+      @if (resultat() === null) {
+        <p class="etat">
+          Aucun itinéraire possible entre ces deux arrêts, même en passant par un autre mode de transport.
+        </p>
+      } @else if (resultat()!.etapes.length === 0) {
+        <p class="etat">Vous êtes déjà à destination.</p>
+      } @else {
+        @if (resultat()!.approximatif) {
+          <p class="avis-alternative panel">
+            Aucun itinéraire direct trouvé. Voici toutefois une proposition : vous pouvez faire le trajet
+            en passant par la correspondance ci-dessous.
+          </p>
+        }
+
+        <h2>
+          {{ resultat()!.approximatif ? 'Itinéraire proposé' : 'Itinéraire trouvé' }}
+          <span class="badge">{{ resultat()!.nbCorrespondances }} correspondance(s)</span>
+        </h2>
+
+        <ol class="etapes">
+          @for (etape of resultat()!.etapes; track $index) {
+            @if (etape.type === 'trajet') {
+              <li class="etape panel" [style.--accent]="etape.ligne.couleur">
+                <span class="etape__ligne">{{ etape.ligne.numero }}</span>
+                <span class="etape__trajet">{{ etape.depart.nom }} → {{ etape.arrivee.nom }}</span>
+              </li>
+            } @else {
+              <li class="etape etape--correspondance panel">
+                <span class="etape__icone">{{ etape.mode === 'a_pied' ? '🚶' : '🚕' }}</span>
+                <span class="etape__trajet">
+                  @if (etape.distanceMetres === 0) {
+                    Changement sur place à {{ etape.arrivee.nom }}
+                  } @else {
+                    {{ etape.mode === 'a_pied' ? 'Marchez' : 'Prenez un taxi/moto-taxi' }}
+                    jusqu'à {{ etape.arrivee.nom }}
+                    <span class="etape__distance">(~{{ formaterDistance(etape.distanceMetres) }})</span>
+                  }
+                </span>
+              </li>
+            }
+          }
+        </ol>
+      }
+    </div>
+  }
+</div>

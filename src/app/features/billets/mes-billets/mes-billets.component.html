@@ -1,0 +1,69 @@
+<div class="container">
+  <h1>Mes billets</h1>
+  <p class="subtitle">
+    Un imprévu ? Vous pouvez annuler ou reporter un billet à tout moment avant le voyage.
+  </p>
+
+  @if (chargement()) {
+    <p class="etat">Chargement…</p>
+  } @else if (billets().length === 0) {
+    <p class="etat">
+      Aucun billet pour le moment. Réservez-en un depuis la page d'une
+      <a routerLink="/lignes">ligne</a>.
+    </p>
+  } @else {
+    <div class="liste-billets">
+      @for (billet of actifs(); track billet.id) {
+        <div class="billet panel" [style.--accent]="billet.ligne?.couleur" [class.reporte]="billet.statut === 'reporte'">
+          <div class="billet__info">
+            <span class="badge">{{ billet.ligne?.numero }} · {{ billet.ligne?.mode }}</span>
+            <div class="billet__trajet">{{ billet.arret?.nom }}</div>
+            <div class="billet__date">
+              {{ billet.dateVoyage }} à {{ billet.heureVoyage }}
+              @if (billet.statut === 'reporte') {
+                <span class="etiquette-report">reporté</span>
+              }
+            </div>
+          </div>
+
+          @if (billetEnReport() === billet.id) {
+            <div class="formulaire-report">
+              <div class="field">
+                <label [for]="'date-' + billet.id">Nouvelle date</label>
+                <input [id]="'date-' + billet.id" type="date" [(ngModel)]="nouvelleDate" name="date" />
+              </div>
+              <div class="field">
+                <label [for]="'heure-' + billet.id">Nouvelle heure</label>
+                <input [id]="'heure-' + billet.id" type="time" [(ngModel)]="nouvelleHeure" name="heure" />
+              </div>
+              <div class="billet__actions">
+                <button class="btn" type="button" (click)="confirmerReport(billet)">Confirmer</button>
+                <button class="btn secondary" type="button" (click)="annulerReport()">Annuler</button>
+              </div>
+            </div>
+          } @else {
+            <div class="billet__actions">
+              <button class="btn secondary" type="button" (click)="ouvrirReport(billet)">Reporter</button>
+              <button class="btn annuler" type="button" (click)="annuler(billet)">Annuler le billet</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (annules().length > 0) {
+      <h2 class="titre-annules">Billets annulés</h2>
+      <div class="liste-billets liste-billets--sourdine">
+        @for (billet of annules(); track billet.id) {
+          <div class="billet panel">
+            <div class="billet__info">
+              <span class="badge">{{ billet.ligne?.numero }}</span>
+              <div class="billet__trajet">{{ billet.arret?.nom }}</div>
+              <div class="billet__date">{{ billet.dateVoyage }} à {{ billet.heureVoyage }}</div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

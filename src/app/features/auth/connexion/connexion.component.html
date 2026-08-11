@@ -1,0 +1,27 @@
+<div class="container container--etroit">
+  <h1>Connexion</h1>
+
+  <form class="panel formulaire" (ngSubmit)="seConnecter()">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" [(ngModel)]="email" required autocomplete="email" />
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" [(ngModel)]="password" required autocomplete="current-password" />
+    </div>
+
+    @if (erreur()) {
+      <p class="field error">{{ erreur() }}</p>
+    }
+
+    <button class="btn" type="submit" [disabled]="envoi()">
+      {{ envoi() ? 'Connexion…' : 'Se connecter' }}
+    </button>
+  </form>
+
+  <p class="lien-secondaire">
+    Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a>
+  </p>
+</div>
